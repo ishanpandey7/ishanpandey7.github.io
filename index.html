@@ -132,9 +132,9 @@ nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
   </article>
 
   <article class="case">
-    <h3>Taisai: Protean with Toshiba lifts</h3>
+    <h3>Toshiba lift integration</h3>
     <p>Links the controller to a Toshiba destination control system. A card swipe calls a lift to the holder's floor, and a screen shows which lift to take.</p>
-    <figure class="arch" id="a-taisai" role="img" aria-label="Architecture of the Toshiba lift integration"></figure>
+    <figure class="arch" id="a-toshiba" role="img" aria-label="Architecture of the Toshiba lift integration"></figure>
     <div class="sk"><h4>Skills used</h4><ul><li>Python</li><li>TCP sockets</li><li>UDP sockets</li><li>Binary protocols</li><li>MySQL</li><li>PyQt5</li><li>Simulator testing</li><li>REST APIs</li></ul></div>
     <div><h4>What I did</h4><ul>
       <li>Implemented Toshiba's binary message format, including lift calls, floor release and health checks.</li>
@@ -276,7 +276,7 @@ const A={
 reader:{c:4,r:3,g:['ESP32-S3 reader firmware',1,2],n:[['Phone app','Bluetooth',0,0,'ext'],['Dynamic QR','UART scanner',0,1,'ext'],['Card and PIN','NFC, I2C keypad',0,2,'ext'],['Decrypt and verify','AES-128, time check',1,.5,'core'],['Read and decode','PN7160 driver',1,2],['Output tasks','FreeRTOS, two cores',2,1],['Door controller','OSDP or Wiegand',3,1,'ext']],e:[[0,3,0],[1,3,0],[2,4,0],[3,5,1],[4,5,1],[5,6,2]]},
 protean:{c:4,r:2,g:['Protean controller, Raspberry Pi',1,2],n:[['Card readers','Wiegand',0,0,'ext'],['Setup page','HTML in a browser',0,1,'ext'],['Card service','Python, GPIO',1,0,'core'],['Web and API','Flask',1,1],['Local database','MySQL',2,.5],['Door relays','GPIO outputs',3,0,'ext'],['Access server','REST API',3,1,'ext']],e:[[0,2,0],[1,3,0],[2,4,1],[3,4,1],[2,5,1],[4,6,2]]},
 weigh:{c:4,r:3,g:['Protean controller',1,2],n:[['Truck reader','Wiegand',0,.5,'ext'],['Swipe queue','Python threads',1,.5],['Access check','Worker 1',2,.5,'core'],['Access server','REST API',3,0,'ext'],['Gate barrier','Relay output',3,1,'ext'],['Gate pass update','Worker 2, retries',2,2,'core'],['Gate pass platform','REST API',3,2,'ext'],['Swipe log','MySQL',1,2]],e:[[0,1,0],[1,2,1],[2,3,2],[2,4,3],[2,5,3],[5,6,4],[5,7,4]]},
-taisai:{c:4,r:3,g:['Protean controller',1,2],n:[['Card reader','Wiegand',0,.5,'ext'],['Access server','REST API',0,2,'ext'],['Floor lookup','MySQL',1,.5],['Permission sync','Every hour',1,2],['Toshiba module','TCP calls, UDP health',2,.5,'core'],['Lift panel 1','Toshiba',3,0,'ext'],['Lift panel 2','Toshiba',3,1,'ext'],['Lift screen','PyQt5',2,2]],e:[[1,3,0],[3,2,1],[0,2,0],[2,4,1],[4,5,2],[4,6,2,1],[4,7,3]]},
+toshiba:{c:4,r:3,g:['Protean controller',1,2],n:[['Card reader','Wiegand',0,.5,'ext'],['Access server','REST API',0,2,'ext'],['Floor lookup','MySQL',1,.5],['Permission sync','Every hour',1,2],['Toshiba module','TCP calls, UDP health',2,.5,'core'],['Lift panel 1','Toshiba',3,0,'ext'],['Lift panel 2','Toshiba',3,1,'ext'],['Lift screen','PyQt5',2,2]],e:[[1,3,0],[3,2,1],[0,2,0],[2,4,1],[4,5,2],[4,6,2,1],[4,7,3]]},
 schindler:{c:4,r:2,g:['Protean controller',1,2],n:[['Card reader','Wiegand',0,0,'ext'],['Employee ID','TCP message',0,1,'ext'],['Floor lookup','MySQL',1,.5],['PORT module','Queue, health checks',2,.5,'core'],['Main PORT server','Schindler, TCP',3,0,'ext'],['Backup server','Used on failover',3,1,'ext']],e:[[0,2,0],[1,2,0],[2,3,1],[3,4,2],[3,5,2,1]]},
 display:{c:3,r:2,g:['Raspberry Pi',1,1],n:[['Card reader','Wiegand',0,0,'ext'],['Card service','Python, GPIO',1,0],['Access server','REST API',2,.5,'ext'],['Display app','Flask, Tkinter',1,1,'core'],['Entry screen','Photo and result',0,1,'ext']],e:[[0,1,0],[1,2,1],[2,3,2],[3,4,3]]},
 guard:{c:4,r:2,g:['Docker Compose',1,3],n:[['User','Web browser',0,0,'ext'],['Documents','Access control guides',0,1,'ext'],['Nginx','Reverse proxy',1,0],['Indexing','Document chunks',1,1],['FastAPI backend','JWT sign-in, RAG',2,0,'core'],['Vector database','Semantic search',2,1],['PostgreSQL','Users and sessions',3,0],['Llama 3','Ollama, runs locally',3,1]],e:[[0,2,0],[1,3,0],[2,4,1],[3,5,1],[4,6,2],[4,5,2],[4,7,3]]},
