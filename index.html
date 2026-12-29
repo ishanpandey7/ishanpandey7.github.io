@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ishan Pandey portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Ishan Pandey, an R&D engineer working on access control, embedded firmware and AI backends. Visitors read project case studies on readers, gate controllers, lift integrations and displays, research, skills and contact links, and can tap a card on an illustrated door reader. Each project has an animated architecture diagram and a skills list. Coral red, black and white, with a drawn NFC reader. Also a developer CV site or engineer resume page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151313);--ink:light-dark(#171414,#f5f0ee);--soft:light-dark(#5b5350,#bcb2ae);--line:light-dark(#171414,#5a504d);--panel:light-dark(#f6eeeb,#231f1e);--hot:#ff5f42;--go:light-dark(#0a7a46,#4ade94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:19px;line-height:1.3}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hot);color:#171414;padding-top:18px}
+nav{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:15px;font-weight:600}
+nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-top:20px}
+.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02}
+.hero p{font-size:18px;margin:20px 0 26px;max-width:44ch}
+.btn{display:inline-block;background:#171414;color:#fff;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;margin:0 8px 8px 0}
+.btn.alt{background:none;color:#171414;box-shadow:inset 0 0 0 2px #171414}
+#tap{all:unset;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent}
+#tap:focus-visible{outline:3px solid #171414;border-radius:12px}
+#tap svg{display:block;width:100%;max-height:560px}
+#card{transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+#tap:hover #card{transform:translate(-8px,-6px)}
+#tap.on #card{transform:translate(-62px,-34px) rotate(-5deg)}
+#ring circle{fill:#ff3b30;transition:fill .15s}#tap.on #ring circle{fill:#39e58c}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}#tap svg{max-height:400px}}
+</style>
+<header class="band hero"><div class="in">
+  <nav aria-label="Sections"><a href="#work">Projects</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#path">Experience</a><a href="#contact">Contact</a></nav>
+  <div class="top">
+    <div>
+      <h1>Ishan Pandey</h1>
+      <p>R&amp;D engineer with 4+ years building what happens between a tapped card and an open door: reader firmware, controllers, and the software behind them.</p>
+      <a class="btn" href="#work">See projects</a><a class="btn alt" href="https://www.linkedin.com/in/ishanpandey7">LinkedIn</a>
+    </div>
+    <button id="tap" aria-label="Tap the card on the reader">
+      <svg viewBox="0 0 520 560" role="img" aria-label="Illustration of a wall-mounted access reader with a light ring, keypad and an access card">
+        <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38302f"/><stop offset="1" stop-color="#171414"/></linearGradient>
+        <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffd9cf"/></linearGradient></defs>
+        <path d="M150 60h210l110 110v390H190L112 482z" fill="#e2462b"/>
+        <rect x="92" y="30" width="250" height="466" rx="34" fill="#0d0b0b"/>
+        <rect x="98" y="34" width="238" height="456" rx="30" fill="url(#b)"/>
+        <path d="M128 36h178" stroke="#8b7d79" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="217" cy="146" r="82" fill="#0d0b0b"/><g id="ring"></g>
+        <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M200 128q12 18 0 36M217 116q22 30 0 60M234 104q32 42 0 84"/></g>
+        <g id="keys" font-family="Sora,sans-serif" font-size="22" font-weight="600" fill="#fff" text-anchor="middle"></g>
+        <g id="card"><rect x="272" y="236" width="222" height="142" rx="14" fill="#b93119" transform="translate(12 14)"/>
+        <rect x="272" y="236" width="222" height="142" rx="14" fill="url(#c)"/>
+        <rect x="292" y="258" width="50" height="58" rx="6" fill="#171414"/><circle cx="317" cy="279" r="10" fill="#ff5f42"/><path d="M300 316q0-22 17-22t17 22z" fill="#ff5f42"/>
+        <text x="356" y="280" font-family="Sora,sans-serif" font-weight="700" font-size="17" fill="#171414">Ishan Pandey</text>
+        <text x="356" y="302" font-family="Sora,sans-serif" font-size="14" fill="#5b4a45">R&amp;D Engineer</text>
+        <path d="M292 344h120" stroke="#171414" stroke-width="5" stroke-linecap="round"/><text x="474" y="352" text-anchor="end" font-family="Sora,sans-serif" font-weight="600" font-size="14" fill="#171414">Tap me</text></g>
+      </svg>
+    </button>
+  </div>
+</div></header>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px;padding:48px 0;border-top:2px solid var(--line)}
+.case h3{font-size:clamp(23px,2.6vw,30px);line-height:1.15}
+.case h4{margin:0 0 12px;font-size:16px}
+.case ul{margin:0;padding-left:20px;display:grid;gap:9px;max-width:68ch}
+.case .sk ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.sk li{background:var(--panel);border-radius:6px;padding:5px 11px;font-size:14px;font-weight:600}
+.arch{grid-column:1/-1;margin:0;position:relative;background:var(--panel);border-radius:14px;overflow:hidden}
+.arch svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
+.arch div{position:absolute;display:grid;place-content:center;text-align:center;padding:6px;border-radius:9px;background:var(--bg);border:2px solid var(--ink);font-size:13px;line-height:1.25}
+.arch b{font-size:14px}.arch span{color:var(--soft)}
+.arch .ext{border-style:dashed}.arch .core{background:var(--hot);border-color:var(--hot);color:#171414}.arch .core span{color:#171414}
+.arch p{position:absolute;margin:0;font-size:13px;font-weight:600;line-height:18px;background:var(--panel);padding:0 6px;white-space:nowrap}
+#work h2{margin-bottom:36px}
+.note{color:var(--soft);margin:-20px 0 36px}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="work"><div class="in">
+  <h2>Selected projects</h2>
+  <p class="note">Each diagram is a simplified view of the system. Dashed boxes are outside systems, dashed lines are standby links, and the moving dots follow the data.</p>
+
+  <article class="case">
+    <h3>Multi-credential access reader firmware</h3>
+    <p>A door reader that accepts smart cards, phones, dynamic QR codes and PINs. Version 1 ran on MicroPython. I moved the full production firmware to C++ for version 2 in two weeks.</p>
+    <figure class="arch" id="a-reader" role="img" aria-label="Architecture of the access reader firmware"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>C++</li><li>Embedded C</li><li>MicroPython</li><li>ESP32-S3</li><li>FreeRTOS</li><li>OSDP</li><li>Wiegand</li><li>NFC</li><li>BLE</li><li>AES-128</li><li>I2C</li><li>UART</li><li>PlatformIO</li><li>Crash debugging</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Split the work across both processor cores, so controller communication always takes priority over card reading.</li>
+      <li>Implemented OSDP communication with the controller, including saving a new encryption key when the controller rotates it.</li>
+      <li>Dealt with an LED driver memory leak that crashed readers after many hours, by moving to a lower-level driver call.</li>
+      <li>Traced a Bluetooth scanning crash to memory fragmentation using a decoded crash log, then replaced the scanning layer.</li>
+      <li>Used Claude for code generation and refactoring, and validated and integrated everything on the hardware myself.</li>
+    </ul></div>
+  </article>
+
+  <article class="case">
+    <h3>Protean controller</h3>
+    <p>A Raspberry Pi controller that reads credentials, drives relays and is set up from a web page. It is the base for the four projects that follow.</p>
+    <figure class="arch" id="a-protean" role="img" aria-label="Architecture of the Protean controller"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>Python</li><li>Flask</li><li>MySQL</li><li>REST APIs</li><li>HTML</li><li>Raspberry Pi</li><li>Linux</li><li>GPIO</li><li>Wiegand</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Built the configuration web page and the REST APIs behind it.</li>
+      <li>Floor permissions sync every hour in a single database transaction, and the last good copy stays in place if a sync fails.</li>
+    </ul></div>
+  </article>
+
+  <article class="case">
+    <h3>Protean for weighbridges and gates</h3>
+    <p>Connects card readers at a truck gate to the access system and to the gate pass platform, so one swipe opens the barrier and records the entry or exit.</p>
+    <figure class="arch" id="a-weigh" role="img" aria-label="Architecture of the weighbridge and gate project"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>Python</li><li>Multithreading</li><li>REST API integration</li><li>MySQL</li><li>Relay control</li><li>Retry handling</li><li>Linux services</li><li>Time sync</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Barrier control and gate pass updates run in separate workers, so a slow platform never delays the next truck.</li>
+      <li>The barrier stays shut if approval arrives more than 5 seconds after the swipe.</li>
+      <li>Late updates expire after 60 seconds, and retries keep the same event ID so duplicates can be ignored.</li>
+      <li>Every swipe is logged with its result and response time.</li>
+      <li>Designed clock sync for a site with no internet and no time server, using the local server's own web replies.</li>
+    </ul></div>
+  </article>
+
+  <article class="case">
+    <h3>Taisai: Protean with Toshiba lifts</h3>
+    <p>Links the controller to a Toshiba destination control system. A card swipe calls a lift to the holder's floor, and a screen shows which lift to take.</p>
+    <figure class="arch" id="a-taisai" role="img" aria-label="Architecture of the Toshiba lift integration"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>Python</li><li>TCP sockets</li><li>UDP sockets</li><li>Binary protocols</li><li>MySQL</li><li>PyQt5</li><li>Simulator testing</li><li>REST APIs</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Implemented Toshiba's binary message format, including lift calls, floor release and health checks.</li>
+      <li>Keeps connections open to both lift panels and sends each call to the one in control.</li>
+      <li>Handles cards with one floor or several, and respects the 2-second gap required between calls.</li>
+      <li>Includes a simulator of the lift panel, so the link can be tested on a bench without a real lift.</li>
+    </ul></div>
+  </article>
+
+  <article class="case">
+    <h3>Protean with Schindler PORT</h3>
+    <p>Brings Schindler PORT lift calls onto the controller itself, a job previously done by a separate Windows application.</p>
+    <figure class="arch" id="a-schindler" role="img" aria-label="Architecture of the Schindler PORT integration"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>Python</li><li>C# code reading</li><li>TCP sockets</li><li>Protocol implementation</li><li>Failover</li><li>Message queues</li><li>MySQL</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Mapped the original C# application and its message format before moving the logic to Python.</li>
+      <li>Holds one connection open with regular health messages, and switches to the backup server if the main one drops.</li>
+      <li>Waits for each call to be confirmed, resends after a lost connection, and drops calls that are too old to matter.</li>
+      <li>Uses the same interface as the Toshiba module, so the controller can change lift brands with little rework.</li>
+    </ul></div>
+  </article>
+
+  <article class="case">
+    <h3>Protean display</h3>
+    <p>A full-screen display at the entry point that shows guards and visitors who has just swiped and whether they may enter.</p>
+    <figure class="arch" id="a-display" role="img" aria-label="Architecture of the Protean display"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>Python</li><li>Tkinter</li><li>Flask</li><li>REST APIs</li><li>Image handling</li><li>Raspberry Pi</li><li>GPIO</li><li>Interface design</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Shows the cardholder's photo, name, ID and designation, with a clear granted or denied result.</li>
+      <li>Falls back to a placeholder when a photo is missing or damaged.</li>
+      <li>Adapted for different sites and screen sizes, including a version for the weighbridge gate.</li>
+    </ul></div>
+  </article>
+
+  <article class="case">
+    <h3>AccessGuard AI</h3>
+    <p>An assistant that answers questions from access control documentation. The language model runs locally, so inference does not depend on an outside AI service.</p>
+    <figure class="arch" id="a-guard" role="img" aria-label="Architecture of AccessGuard AI"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>RAG</li><li>Vector databases</li><li>Ollama</li><li>Llama 3</li><li>JWT</li><li>Nginx</li><li>Docker Compose</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Built retrieval-augmented generation on a vector database, so answers draw on the relevant documents.</li>
+      <li>Added JWT sign-in and session management, with Nginx as the reverse proxy.</li>
+      <li>Packaged the whole platform with Docker Compose.</li>
+      <li>Used Claude for architecture planning, code generation and debugging.</li>
+    </ul></div>
+  </article>
+
+  <article class="case">
+    <h3>GPS asset tracking in the field</h3>
+    <p>Supported deployment and commissioning of LTE GPS tags at six Indian Naval Air Stations, working on site with customer and engineering teams.</p>
+    <figure class="arch" id="a-gps" role="img" aria-label="Architecture of the GPS tracking deployment"></figure>
+    <div class="sk"><h4>Skills used</h4><ul><li>AT commands</li><li>LTE modules</li><li>GPS</li><li>Serial debugging</li><li>Site commissioning</li><li>Fault finding</li><li>Customer coordination</li></ul></div>
+    <div><h4>What I did</h4><ul>
+      <li>Configured tag modules with AT commands for network registration, data transmission and diagnostics.</li>
+      <li>Worked through the full cycle on site: configuration, fault finding, replacement and handover.</li>
+    </ul></div>
+  </article>
+</div></section>
+
+<style>
+.more{background:var(--panel)}.more ul{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+.more p{color:var(--soft);margin-top:6px}@media(max-width:640px){.more ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band more"><div class="in">
+  <h2>Also worked on</h2>
+  <ul>
+    <li><h3>Phone as a key</h3><p>Designed and tested encrypted Bluetooth credentials for Android and iOS, with range set by signal strength.</p></li>
+    <li><h3>Secure element trials</h3><p>Tested on-chip AES encryption with an SE050 secure element over I2C.</p></li>
+    <li><h3>Clock drift testing</h3><p>Logged an external real-time clock against the ESP32's own clock to measure drift over time.</p></li>
+  </ul>
+</div></section>
+
+<style>
+.res{background:#171414;color:#fff}.res .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:32px}
+.res a{color:#ff8a73;font-weight:600}.res ul{margin:0;padding-left:20px;display:grid;gap:9px}
+.res h3{font-size:22px;margin-bottom:12px}
+@media(max-width:640px){.res .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band res" id="research"><div class="in">
+  <h2>Published IoT research</h2>
+  <div class="g"><div>
+    <h3>Hardware Implementation and Comparison of IoT Data Protocols for Home Automation Application</h3>
+    <p>IEEE Xplore. <a href="https://ieeexplore.ieee.org/document/9752957">Read the paper</a></p></div>
+  <div><p style="margin-bottom:12px">Research intern, IIT Roorkee, 2021 to 2022</p><ul>
+    <li>Compared MQTT, CoAP, AMQP and XMPP, and evaluated RabbitMQ and AWS IoT Core as brokers.</li>
+    <li>Built home automation on Raspberry Pi and NodeMCU, with a custom MQTT broker and a mobile app.</li>
+    <li>Built a gait analysis system with Arduino and an MPU6050 motion sensor.</li></ul></div></div>
+</div></section>
+
+<style>
+dl{margin:32px 0 0}dl div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+@media(max-width:560px){dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="in">
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>Languages</dt><dd>Python, C++, Embedded C, MicroPython, SQL, HTML</dd></div>
+    <div><dt>Embedded</dt><dd>ESP32, Raspberry Pi, Arduino, FreeRTOS, PlatformIO, UART, SPI, I2C, RS-485</dd></div>
+    <div><dt>Access and identity</dt><dd>OSDP, Wiegand, RFID, NFC, BLE, AES encryption, Toshiba and Schindler lift interfaces</dd></div>
+    <div><dt>Backend</dt><dd>FastAPI, Flask, PostgreSQL, MySQL, REST APIs, JWT, Nginx, Docker</dd></div>
+    <div><dt>AI</dt><dd>RAG, vector databases, Ollama, Llama 3, Hugging Face, Claude</dd></div>
+    <div><dt>Networking and IoT</dt><dd>MQTT, CoAP, AMQP, XMPP, RabbitMQ, AWS IoT Core, TCP and UDP sockets</dd></div>
+    <div><dt>Tools</dt><dd>Git, Linux, VS Code, Postman, Wireshark</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="path" style="padding-top:0"><div class="in">
+  <h2>Experience and education</h2>
+  <dl>
+    <div><dt>Jul 2022 to present</dt><dd><b>R&amp;D Engineer, IDCUBE Identification Systems</b><br>Access readers, controllers, AI tools, field deployments, and product validation and compliance testing.</dd></div>
+    <div><dt>2021 to 2022</dt><dd><b>Research Intern, IIT Roorkee</b><br>IoT protocols and home automation.</dd></div>
+    <div><dt>2018 to 2022</dt><dd><b>B.Tech, Electronics and Communication Engineering</b><br>Gautam Buddha University, CGPA 8.58</dd></div>
+    <div><dt>Beyond work</dt><dd>Played for the Uttarakhand U-19 football team at the All India Football Championship. NCC B certificate. Solo traveller, with 20+ Zostel stays across India.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--hot);color:#171414}footer p{font-size:18px;margin:16px 0 24px}footer .mail{font-size:clamp(17px,3vw,28px);font-weight:700;overflow-wrap:anywhere}
+footer .l{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-weight:600}footer .l a{padding:10px 0}
+</style>
+<footer class="band" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <p>Based in Noida, India.</p>
+  <a class="mail" href="mailto:ishan.pandey1990@gmail.com">ishan.pandey1990@gmail.com</a>
+  <div class="l"><a href="https://www.linkedin.com/in/ishanpandey7">LinkedIn</a><a href="https://ieeexplore.ieee.org/document/9752957">IEEE paper</a></div>
+</div></footer>
+
+<script>
+{
+const ring=document.getElementById('ring'),keys=document.getElementById('keys'),tap=document.getElementById('tap');
+ring.innerHTML=Array.from({length:19},(_,i)=>{const a=i/19*2*Math.PI-Math.PI/2;return `<circle cx="${217+68*Math.cos(a)}" cy="${146+68*Math.sin(a)}" r="5.5" style="transition-delay:${i*18}ms"/>`}).join('');
+keys.innerHTML=[...'123456789*0#'].map((k,i)=>`<text x="${157+i%3*60}" y="${292+Math.floor(i/3)*52}">${k}</text>`).join('');
+let t;
+tap.addEventListener('click',()=>{clearTimeout(t);tap.classList.add('on');t=setTimeout(()=>tap.classList.remove('on'),1800)});
+// Architecture diagrams. n: [name, detail, column, row, kind]; e: [from, to, step, dashed]; g: [label, first column, last column]
+const A={
+reader:{c:4,r:3,g:['ESP32-S3 reader firmware',1,2],n:[['Phone app','Bluetooth',0,0,'ext'],['Dynamic QR','UART scanner',0,1,'ext'],['Card and PIN','NFC, I2C keypad',0,2,'ext'],['Decrypt and verify','AES-128, time check',1,.5,'core'],['Read and decode','PN7160 driver',1,2],['Output tasks','FreeRTOS, two cores',2,1],['Door controller','OSDP or Wiegand',3,1,'ext']],e:[[0,3,0],[1,3,0],[2,4,0],[3,5,1],[4,5,1],[5,6,2]]},
+protean:{c:4,r:2,g:['Protean controller, Raspberry Pi',1,2],n:[['Card readers','Wiegand',0,0,'ext'],['Setup page','HTML in a browser',0,1,'ext'],['Card service','Python, GPIO',1,0,'core'],['Web and API','Flask',1,1],['Local database','MySQL',2,.5],['Door relays','GPIO outputs',3,0,'ext'],['Access server','REST API',3,1,'ext']],e:[[0,2,0],[1,3,0],[2,4,1],[3,4,1],[2,5,1],[4,6,2]]},
+weigh:{c:4,r:3,g:['Protean controller',1,2],n:[['Truck reader','Wiegand',0,.5,'ext'],['Swipe queue','Python threads',1,.5],['Access check','Worker 1',2,.5,'core'],['Access server','REST API',3,0,'ext'],['Gate barrier','Relay output',3,1,'ext'],['Gate pass update','Worker 2, retries',2,2,'core'],['Gate pass platform','REST API',3,2,'ext'],['Swipe log','MySQL',1,2]],e:[[0,1,0],[1,2,1],[2,3,2],[2,4,3],[2,5,3],[5,6,4],[5,7,4]]},
+taisai:{c:4,r:3,g:['Protean controller',1,2],n:[['Card reader','Wiegand',0,.5,'ext'],['Access server','REST API',0,2,'ext'],['Floor lookup','MySQL',1,.5],['Permission sync','Every hour',1,2],['Toshiba module','TCP calls, UDP health',2,.5,'core'],['Lift panel 1','Toshiba',3,0,'ext'],['Lift panel 2','Toshiba',3,1,'ext'],['Lift screen','PyQt5',2,2]],e:[[1,3,0],[3,2,1],[0,2,0],[2,4,1],[4,5,2],[4,6,2,1],[4,7,3]]},
+schindler:{c:4,r:2,g:['Protean controller',1,2],n:[['Card reader','Wiegand',0,0,'ext'],['Employee ID','TCP message',0,1,'ext'],['Floor lookup','MySQL',1,.5],['PORT module','Queue, health checks',2,.5,'core'],['Main PORT server','Schindler, TCP',3,0,'ext'],['Backup server','Used on failover',3,1,'ext']],e:[[0,2,0],[1,2,0],[2,3,1],[3,4,2],[3,5,2,1]]},
+display:{c:3,r:2,g:['Raspberry Pi',1,1],n:[['Card reader','Wiegand',0,0,'ext'],['Card service','Python, GPIO',1,0],['Access server','REST API',2,.5,'ext'],['Display app','Flask, Tkinter',1,1,'core'],['Entry screen','Photo and result',0,1,'ext']],e:[[0,1,0],[1,2,1],[2,3,2],[3,4,3]]},
+guard:{c:4,r:2,g:['Docker Compose',1,3],n:[['User','Web browser',0,0,'ext'],['Documents','Access control guides',0,1,'ext'],['Nginx','Reverse proxy',1,0],['Indexing','Document chunks',1,1],['FastAPI backend','JWT sign-in, RAG',2,0,'core'],['Vector database','Semantic search',2,1],['PostgreSQL','Users and sessions',3,0],['Llama 3','Ollama, runs locally',3,1]],e:[[0,2,0],[1,3,0],[2,4,1],[3,5,1],[4,6,2],[4,5,2],[4,7,3]]},
+gps:{c:4,r:2,n:[['GPS satellites','Position signal',0,0,'ext'],['Asset tag','GPS and LTE modem',1,0,'core'],['LTE network','Mobile data',2,0,'ext'],['Tracking server','Position reports',3,0,'ext'],['Setup laptop','AT commands',1,1]],e:[[4,1,0],[0,1,0],[1,2,1],[2,3,2]]}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const draw=el=>{
+  const d=A[el.id.slice(2)],w=el.clientWidth,tall=w<700;
+  if(!w||el.w===w)return;el.w=w;
+  const top=d.g?38:14,up=tall&&d.g?28:0,cell=tall?(w-16)/d.r:(w-16)/d.c,nw=tall?Math.min(190,cell-14):Math.min(214,cell-64),nh=tall?84:72,step=tall?126:98;
+  const H=tall?d.c*step+16+up:d.r*step+top+14;
+  el.style.height=H+'px';
+  const P=d.n.map(n=>tall?[8+(n[3]+.5)*cell,8+up+(n[2]+.5)*step]:[8+(n[2]+.5)*cell,top+(n[3]+.5)*step]);
+  const N=Math.max(...d.e.map(e=>e[2]))+1,T=N*1.1+.8,m='m'+el.id;
+  let o=`<svg aria-hidden="true"><defs><marker id="${m}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>`,lab='';
+  if(d.g){const [t,a,b]=d.g,x=tall?4:8+a*cell+12,y=tall?8+up+a*step+4:18,W=tall?w-8:(b-a+1)*cell-24,h=tall?(b-a+1)*step-8:H-28;
+    o+=`<rect x="${x}" y="${y}" width="${W}" height="${h}" rx="12" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/>`;lab=`<p style="left:${tall?8:x+14}px;top:${tall?10:y-9}px">${tall?"Inside the box: ":""}${t}</p>`}
+  d.e.forEach(([a,b,k,dash])=>{
+    const p=P[a],q=P[b],same=d.n[a][2]===d.n[b][2],back=d.n[b][2]<d.n[a][2];
+    // u is the axis the data flows along, v the one across it
+    const flow=tall?!same:same; // true: leave from top/bottom, false: from the sides
+    const sg=flow?Math.sign(q[1]-p[1]):Math.sign(q[0]-p[0]),off=back&&!same&&d.n[a][3]!==d.n[b][3]?12:0;
+    const s=flow?[p[0]+(tall?off:0),p[1]+sg*nh/2]:[p[0]+sg*nw/2,p[1]+(tall?0:off)],t=flow?[q[0],q[1]-sg*(nh/2+2)]:[q[0]-sg*(nw/2+2),q[1]];
+    const mid=flow?(s[1]+t[1])/2:(s[0]+t[0])/2;
+    const path=flow?`M${s}C${s[0]} ${mid} ${t[0]} ${mid} ${t}`:`M${s}C${mid} ${s[1]} ${mid} ${t[1]} ${t}`;
+    o+=`<path d="${path}" fill="none" stroke="currentColor" stroke-width="2" ${dash?'stroke-dasharray="5 5"':''} marker-end="url(#${m})"/>`;
+    if(!still&&!dash){const t0=(k*1.1+.05)/T,t1=(k*1.1+1.05)/T;
+      o+=`<circle r="6" fill="var(--hot)" stroke="currentColor" stroke-width="1.5" opacity="0"><animateMotion dur="${T}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${t0};${t1};1" path="${path}"/><animate attributeName="opacity" dur="${T}s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;${t0};${t1}"/></circle>`}
+  });
+  el.innerHTML=o+'</svg>'+lab+d.n.map((n,i)=>`<div class="${n[4]||''}" style="left:${P[i][0]-nw/2}px;top:${P[i][1]-nh/2}px;width:${nw}px;height:${nh}px"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
+};
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+document.querySelectorAll('.arch').forEach(el=>{draw(el);ro.observe(el)});
+}
+</script>
+</body>
+</html>
